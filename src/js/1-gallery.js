@@ -4,10 +4,10 @@ import 'glightbox/dist/css/glightbox.min.css';
 const images = [
   {
     preview:
-      'https://cdn.pixabay.com/photo/2019/05/14/16/43/raccoon-4200211_640.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Raccoon_in_Central_Park_%2835264%29.jpg/640px-Raccoon_in_Central_Park_%2835264%29.jpg',
     original:
-      'https://cdn.pixabay.com/photo/2019/05/14/16/43/raccoon-4200211_1280.jpg',
-    description: 'Raccoon',
+      'https://upload.wikimedia.org/wikipedia/commons/3/3e/Raccoon_in_Central_Park_%2835264%29.jpg',
+    description: 'Raccoon (photo: Rhododendrites; CC BY-SA 4.0)',
   },
   {
     preview:
