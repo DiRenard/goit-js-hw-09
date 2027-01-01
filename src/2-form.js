@@ -36,15 +36,17 @@ form.addEventListener('input', event => {
 form.addEventListener('submit', event => {
   event.preventDefault();
 
-  const email = formState.email.trim();
-  const message = formState.message.trim();
+  const email = form.elements.email.value.trim();
+  const message = form.elements.message.value.trim();
 
   if (!email || !message) {
     alert('Fill please all fields');
     return;
   }
 
-  console.log({ email, message });
+  formState.email = email;
+  formState.message = message;
+  console.log(formState);
 
   localStorage.removeItem(STORAGE_KEY);
   formState.email = '';
