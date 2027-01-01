@@ -1,6 +1,6 @@
 const STORAGE_KEY = 'feedback-form-state';
 
-const formData = {
+const formState = {
   email: '',
   message: '',
 };
@@ -12,13 +12,13 @@ const savedState = localStorage.getItem(STORAGE_KEY);
 if (savedState) {
   try {
     const parsedState = JSON.parse(savedState);
-    formData.email =
+    formState.email =
       typeof parsedState.email === 'string' ? parsedState.email.trim() : '';
-    formData.message =
+    formState.message =
       typeof parsedState.message === 'string' ? parsedState.message.trim() : '';
 
-    form.elements.email.value = formData.email;
-    form.elements.message.value = formData.message;
+    form.elements.email.value = formState.email;
+    form.elements.message.value = formState.message;
   } catch {
     localStorage.removeItem(STORAGE_KEY);
   }
@@ -29,8 +29,8 @@ form.addEventListener('input', event => {
     return;
   }
 
-  formData[event.target.name] = event.target.value.trim();
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(formData));
+  formState[event.target.name] = event.target.value.trim();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(formState));
 });
 
 form.addEventListener('submit', event => {
@@ -44,12 +44,12 @@ form.addEventListener('submit', event => {
     return;
   }
 
-  formData.email = email;
-  formData.message = message;
-  console.log(formData);
+  formState.email = email;
+  formState.message = message;
+  console.log({ ...formState });
 
   localStorage.removeItem(STORAGE_KEY);
-  formData.email = '';
-  formData.message = '';
+  formState.email = '';
+  formState.message = '';
   form.reset();
 });
